@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Appointments - Book Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./patients.css">
+  <link rel="stylesheet" href="./appointments.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="./admin-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+      <li><a href="./admin-dashboard.html" title="Admin Dashboard"><i class="fa-solid fa-house"></i></a></li>
+      <li><a href="./manage-doctors.html" title="Manage Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+      <li><a class="active" href="./manage-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+      <li><a href="./manage-patients.html" title="Manage Patient"><i class="fa-solid fa-hospital-user"></i></a></li>
+      <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+  </header>
+
+  <div class="header">
+    <h2>Manage Appointments</h2>
+    <p>Add, view, update or delete patient appointments.</p>
+  </div>
+
+  <div class="content">
+    <div class="card">
+
+      <div class="search-area">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by patient or doctor...">
+        <select id="statusFilter" class="filter-select">
+          <option value="">All statuses</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button id="addBtn" class="search-btn"><i class="fa-solid fa-plus"></i> Add Appointment</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="patients-table appointments-table">
+          <thead>
+            <tr>
+              <th>Patient Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsBody"></tbody>
+        </table>
+      </div>
+
+      <p id="noResult" class="no-result" style="display:none;"></p>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalSave" class="search-btn">Save</button>
+        <button id="modalClose" class="action-btn btn-cancel">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./manage-appointments.js"></script>
+</body>
+</html>

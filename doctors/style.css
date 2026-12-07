@@ -1,0 +1,318 @@
+:root{
+  --nav-color:#0D47A1;
+  --iconButten-color:#64B5F6;
+  --text-color:#1E293B;
+  --background-but:#FFFFFF;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background-image:url(./image&icons/WhatsApp\ Image\ 2026-12-04\ at\ 6.14.56\ PM.jpeg);
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  background-position:center;
+  background-color:#E3F2FD;
+  color:var(--text-color);
+}
+
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background-color:var(--nav-color);
+  padding:0 40px;
+  height:90px;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#FFFFFF;
+  font-size:34px;
+  font-weight:bold;
+  font-family:Arial,sans-serif;
+  text-decoration:none;
+}
+
+.logo i{ font-size:44px; }
+
+.nav{
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-end;
+  margin:0 60px 0 0;
+  padding:0;
+}
+
+.nav li{
+  list-style-type:none;
+  margin-left:50px;
+  display:flex;
+  align-items:center;
+}
+
+.nav li a{ text-decoration:none; }
+
+.nav li i{
+  color:white;
+  font-size:26px;
+  transition:0.7s;
+}
+
+.nav li a:hover i,
+.nav li a.active i{ color:var(--iconButten-color); }
+
+
+.header{
+  margin:10px;
+  padding:10px 20px;
+}
+
+.header h2{
+  color:var(--nav-color);
+  text-transform:capitalize;
+  margin:10px 0 5px;
+}
+
+.header p{
+  color:var(--text-color);
+  margin:0;
+}
+
+.content{ padding:0 30px 40px; }
+
+.card{
+  background-color:#FFFFFF;
+  border:1px solid white;
+  border-radius:15px;
+  padding:15px;
+}
+
+
+.search-area{
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.search-input{
+  flex:1;
+  min-width:0;
+  padding:10px 14px;
+  font-size:17px;
+  font-family:inherit;
+  color:var(--text-color);
+  background:#FFFFFF;
+  border:1px solid var(--nav-color);
+  border-radius:10px;
+  outline:none;
+}
+
+.search-input:focus,
+.modal-input:focus{
+  box-shadow:0 0 0 3px rgba(100,181,246,.5);
+}
+
+.search-btn{
+  padding:10px 24px;
+  font-size:17px;
+  font-family:inherit;
+  color:#FFFFFF;
+  background-color:var(--nav-color);
+  border:1px solid var(--nav-color);
+  border-radius:20px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.search-btn:hover{
+  color:var(--nav-color);
+  background:#FFFFFF;
+  transition:0.7s;
+}
+
+
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+}
+
+.patients-table{
+  width:100%;
+  min-width:520px;
+  border-collapse:collapse;
+  background-color:#FFFFFF;
+}
+
+.patients-table th{
+  background-color:var(--nav-color);
+  color:#FFFFFF;
+  padding:12px;
+  text-align:center;
+  white-space:nowrap;
+}
+
+.patients-table th:first-child{ border-radius:10px 0 0 0; }
+.patients-table th:last-child{ border-radius:0 10px 0 0; }
+
+.patients-table td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #E3F2FD;
+  white-space:nowrap;
+}
+
+.patients-table tbody tr:hover{ background-color:#F3F9FF; }
+
+.action-btn{
+  padding:6px 16px;
+  margin:2px;
+  font-size:15px;
+  font-family:inherit;
+  color:var(--nav-color);
+  background:#FFFFFF;
+  border:1px solid var(--nav-color);
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.action-btn:hover{
+  color:#FFFFFF;
+  background-color:var(--nav-color);
+  transition:0.7s;
+}
+
+.btn-cancel{
+  color:#64748B;
+  border-color:#64748B;
+}
+
+.btn-cancel:hover{
+  color:#FFFFFF;
+  background-color:#64748B;
+}
+
+.no-result{
+  text-align:center;
+  color:#C62828;
+  font-weight:bold;
+  margin:15px 0 0;
+}
+
+/* ---------- Modal ---------- */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-color:rgba(13,71,161,.35);
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:2000;
+}
+
+.modal-box{
+  background-color:#FFFFFF;
+  width:100%;
+  max-width:420px;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+
+.modal-box h3{
+  color:var(--nav-color);
+  text-transform:capitalize;
+  margin:0 0 15px;
+}
+
+.modal-box label{
+  display:block;
+  color:var(--nav-color);
+  font-weight:bold;
+  font-size:15px;
+}
+
+.info-line{
+  position:relative;
+  margin:0;
+  padding:10px 0 10px 18px;
+  border-bottom:1px solid #E3F2FD;
+}
+
+.info-line::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:7px;
+  height:7px;
+  margin-top:-3px;
+  border-radius:50%;
+  background-color:var(--iconButten-color);
+}
+
+.modal-input{
+  width:100%;
+  padding:10px 14px;
+  margin:6px 0 14px;
+  font-size:16px;
+  font-family:inherit;
+  color:var(--text-color);
+  border:1px solid var(--nav-color);
+  border-radius:10px;
+  outline:none;
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top:18px;
+}
+
+.modal-actions .action-btn,
+.modal-actions .search-btn{
+  margin:0;
+  padding:8px 20px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .navbar{ padding:0 15px; }
+  .nav{ margin-right:0; }
+  .nav li{ margin-left:25px; }
+  .logo{ font-size:24px; }
+  .logo i{ font-size:32px; }
+  .content{ padding:0 15px 30px; }
+}
+
+@media (max-width:600px){
+  .navbar{ height:70px; }
+  .nav li{ margin-left:14px; }
+  .nav li i{ font-size:20px; }
+  .logo{ font-size:18px; gap:8px; }
+  .logo i{ font-size:26px; }
+  .search-area{ flex-direction:column; }
+  .patients-table th,
+  .patients-table td{ padding:8px; font-size:13px; }
+  .action-btn{ padding:5px 10px; font-size:12px; }
+  .modal-box{ padding:18px; }
+}
+
+@media (max-width:420px){
+  .logo{ font-size:0; }
+  .logo i{ font-size:28px; }
+}

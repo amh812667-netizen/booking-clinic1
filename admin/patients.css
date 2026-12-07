@@ -1,0 +1,59 @@
+.search-btn i {
+  margin-right: 6px;
+}
+
+.btn-delete {
+  color: #C62828;
+  border-color: #C62828;
+}
+
+.btn-delete:hover {
+  color: #FFFFFF;
+  background-color: #C62828;
+}
+
+.search-btn.danger {
+  background-color: #C62828;
+  border-color: #C62828;
+}
+
+.search-btn.danger:hover {
+  color: #C62828;
+  background: #FFFFFF;
+}
+
+.modal-box {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-error {
+  margin: 0 0 6px;
+  color: #C62828;
+}
+
+.confirm-text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  z-index: 3000;
+  padding: 12px 24px;
+  color: #FFFFFF;
+  background-color: var(--nav-color);
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 20px);
+  transition: 0.3s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Patients</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./patients.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="logo" href="./admin-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+        <li><a href="./admin-dashboard.html" title="Admin Dashboard"><i class="fa-solid fa-house"></i></a></li>
+        <li><a href="./manage-doctors.html" title="Manage Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+        <li><a href="./manage-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+        <li><a class="active" href="./manage-patients.html" title="Manage Patient"><i class="fa-solid fa-hospital-user"></i></a></li>
+        <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+</header>
+
+  <div class="header">
+    <h2>Manage Patients</h2>
+    <p>Searches, views or edits patient accounts.</p>
+  </div>
+
+  <div class="content">
+  <div class="card">
+
+    <div class="search-area">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by name, ID or phone...">
+      <button id="searchBtn" class="search-btn">Search</button>
+      <button id="addBtn" class="search-btn"><i class="fa-solid fa-plus"></i> Add Patient</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="patients-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="patientsBody"></tbody>
+      </table>
+    </div>
+
+    <p id="noResult" class="no-result" style="display:none;"></p>
+  </div>
+  </div>
+
+  <div id="modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalSave" class="search-btn">Save</button>
+        <button id="modalClose" class="action-btn btn-cancel">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

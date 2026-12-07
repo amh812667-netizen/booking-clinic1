@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Doctors - Book Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./admin.css">
+  <link rel="stylesheet" href="./doctors.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="./admin-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+      <li><a href="./admin-dashboard.html" title="Home"><i class="fa-solid fa-house"></i></a></li>
+      <li><a class="active" href="./manage-doctors.html" title="Manage Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+      <li><a href="./manage-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+      <li><a href="./manage-patients.html" title="Manage Patient"><i class="fa-solid fa-hospital-user"></i></a></li>
+      <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+  </header>
+
+  <div class="header">
+    <h2>Manage Doctors</h2>
+    <p>Add, edit or remove doctors, and organize them by specialty.</p>
+  </div>
+
+  <div class="content">
+    <div class="manage-grid">
+
+      <div class="card">
+        <div class="card-head">
+          <h3>doctors</h3>
+          <button id="addDoctorBtn" class="search-btn">Add Doctor</button>
+        </div>
+
+        <div class="search-area">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by name or university...">
+          <select id="specialtyFilter" class="filter-select"></select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="patients-table doctors-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Specialty</th>
+                <th>Experience</th>
+                <th>Patients</th>
+                <th>Fee</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="doctorsBody"></tbody>
+          </table>
+        </div>
+
+        <p id="noResult" class="no-result" style="display:none;">No doctors found.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>specialties</h3>
+          <button id="addSpecialtyBtn" class="search-btn">Add Specialty</button>
+        </div>
+
+        <div class="list" id="specialtiesList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalSave" class="search-btn">Save</button>
+        <button id="modalClose" class="action-btn btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./manage-doctors.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css1.css">
+    <title>Patient Dashboard - Book Clinic</title>
+</head>
+
+<body>
+<header class="navbar">
+    <a class="logo" href="./dashbord.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+        <li><a class="active" href="./dashbord.html" title="Patient Dashboard"><i class="fa-solid fa-house"></i></a></li>
+        <li><a href="./Doctorlist-Specialty.html" title="Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+        <li><a href="my-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+        <li><a href="./index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+</header>
+
+<div class="header">
+    <h2>patient dashboard</h2>
+    <p>Welcome back! Here is a quick look at your appointments.</p>
+</div>
+
+<div class="content">
+
+    <div class="stats">
+        <div class="card stat">
+            <div class="headic"><i class="fa-solid fa-calendar-check"></i></div>
+            <strong>2</strong><span>upcoming</span>
+        </div>
+        <div class="card stat">
+            <div class="headic"><i class="fa-solid fa-circle-check"></i></div>
+            <strong>2</strong><span>completed</span>
+        </div>
+        <div class="card stat">
+            <div class="headic"><i class="fa-solid fa-circle-xmark"></i></div>
+            <strong>1</strong><span>cancelled</span>
+        </div>
+    </div>
+
+    <div class="dash-grid">
+        <div class="card">
+            <h3>upcoming appointments</h3>
+
+            <div class="row-item">
+                <div>
+                    <b>dr:ahmed magdy</b>
+                    <small class="specialty">cardiology</small>
+                </div>
+                <div class="when"><i class="fa-solid fa-calendar-days"></i> 10 Dec 2026 - 10:30 AM</div>
+            </div>
+
+            <div class="row-item">
+                <div>
+                    <b>dr:sara mohamed</b>
+                    <small class="specialty">dermatology</small>
+                </div>
+                <div class="when"><i class="fa-solid fa-calendar-days"></i> 15 Dec 2026 - 01:00 PM</div>
+            </div>
+
+            <div class="but" style="margin-top:12px;">
+                <a href="my-appointments.html">view all</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>notifications</h3>
+            <div class="notif">
+                <i class="fa-solid fa-bell"></i>
+                <div>Your appointment with Dr. Ahmed Magdy is confirmed.</div>
+            </div>
+            <div class="notif">
+                <i class="fa-solid fa-bell"></i>
+                <div>Reminder: appointment tomorrow at 10:30 AM.</div>
+            </div>
+            <div class="notif">
+                <i class="fa-solid fa-bell"></i>
+                <div>Your appointment on 28 Nov was cancelled.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shortcuts">
+        <div class="card">
+            <div class="headic"><i class="fa-solid fa-user-doctor"></i></div>
+            <p>find a doctor</p>
+            <div class="but"><a href="./Doctorlist-Specialty.html">open</a></div>
+        </div>
+        <div class="card">
+            <div class="headic"><i class="fa-solid fa-calendar-plus"></i></div>
+            <p>book appointment</p>
+            <div class="but"><a href="./booking.html">open</a></div>
+        </div>
+        <div class="card">
+            <div class="headic"><i class="fa-solid fa-calendar-days"></i></div>
+            <p>my appointments</p>
+            <div class="but"><a href="./my-appointments.html">open</a></div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Book Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="./admin-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+      <li><a class="active" href="./admin-dashboard.html" title="Home"><i class="fa-solid fa-house"></i></a></li>
+      <li><a href="./manage-doctors.html" title="Manage Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+      <li><a href="./manage-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+      <li><a href="./manage-patients.html" title="Manage Patient"><i class="fa-solid fa-hospital-user"></i></a></li>
+      <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+  </header>
+
+  <div class="header">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome back! Here is a quick look at what is happening in the clinic.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="stats">
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-hospital-user"></i></div>
+        <strong id="statPatients">0</strong>
+        <span>patients</span>
+      </div>
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-user-doctor"></i></div>
+        <strong id="statDoctors">0</strong>
+        <span>doctors</span>
+      </div>
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-calendar-check"></i></div>
+        <strong id="statUpcoming">0</strong>
+        <span>upcoming</span>
+      </div>
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-circle-xmark"></i></div>
+        <strong id="statCancelled">0</strong>
+        <span>cancelled</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <h3>recent patients</h3>
+        <div class="list" id="patientsList"></div>
+        <div class="but">
+          <a href="./manage-patients.html">view all</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>top doctors</h3>
+        <div class="list" id="doctorsList"></div>
+        <div class="but">
+          <a href="./manage-doctors.html">view all</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>upcoming appointments</h3>
+      <div class="list" id="appointmentsList"></div>
+      <div class="but">
+        <a href="./manage-appointments.html">view all</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./admin-dashboard.js"></script>
+</body>
+</html>

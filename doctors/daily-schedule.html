@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Schedule - Book Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./appointments.css">
+  <link rel="stylesheet" href="./doctor.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="./doctor-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+      <li><a href="./doctor-dashboard.html" title="Doctor Dashboard"><i class="fa-solid fa-house"></i></a></li>
+      <li><a class="active" href="./daily-schedule.html" title="Daily Schedule"><i class="fa-solid fa-calendar-days"></i></a></li>
+      <li><a href="./time-slots.html" title="Time Slots"><i class="fa-solid fa-business-time"></i></a></li>
+      <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+  </header>
+
+  <div class="header">
+    <h2>Daily Schedule</h2>
+    <p>Pick a day to see every time slot and appointment of <b id="doctorName"></b>.</p>
+    <label class="picker">
+      <span>Signed in as</span>
+      <select id="doctorPicker"></select>
+    </label>
+  </div>
+
+  <div class="content">
+    <div class="card">
+
+      <div class="day-bar">
+        <button id="prevDay" class="action-btn" title="Previous day"><i class="fa-solid fa-chevron-left"></i></button>
+        <input type="date" id="dateFilter" class="filter-select">
+        <button id="nextDay" class="action-btn" title="Next day"><i class="fa-solid fa-chevron-right"></i></button>
+        <button id="todayBtn" class="search-btn">Today</button>
+        <select id="statusFilter" class="filter-select">
+          <option value="">All statuses</option>
+          <option value="available">Available</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <p id="dayTitle" class="day-title"></p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="patients-table schedule-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+
+      <p id="noResult" class="no-result" style="display:none;"></p>
+    </div>
+  </div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./doctor-common.js"></script>
+  <script src="./daily-schedule.js"></script>
+</body>
+</html>

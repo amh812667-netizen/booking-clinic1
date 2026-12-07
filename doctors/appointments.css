@@ -1,0 +1,73 @@
+.filter-select {
+  padding: 10px 14px;
+  font-size: 17px;
+  font-family: inherit;
+  color: var(--text-color);
+  background: #FFFFFF;
+  border: 1px solid var(--nav-color);
+  border-radius: 10px;
+  outline: none;
+}
+
+.filter-select:focus {
+  box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.5);
+}
+
+.appointments-table {
+  min-width: 640px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  font-size: 15px;
+  text-transform: capitalize;
+  border: 1px solid;
+  border-radius: 20px;
+}
+
+.badge.upcoming {
+  color: var(--nav-color);
+  border-color: var(--nav-color);
+}
+
+.badge.completed {
+  color: #2E7D32;
+  border-color: #2E7D32;
+}
+
+.badge.cancelled {
+  color: #C62828;
+  border-color: #C62828;
+}
+
+select.modal-input {
+  background: #FFFFFF;
+}
+
+.modal-input[readonly] {
+  color: #64748B;
+  background: #F1F5F9;
+  cursor: not-allowed;
+}
+
+.modal-input[readonly]:focus {
+  box-shadow: none;
+}
+
+textarea.modal-input {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Portal</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+body {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background-image: url(./image&icons/WhatsApp\ Image\ 2026-12-04\ at\ 6.14.56\ PM.jpeg);
+background-size: 100% 100%;
+background-position: center center;
+background-repeat: no-repeat;
+background-attachment: fixed;
+overflow-x: hidden;
+padding: 25px 15px;
+}
+.container {
+width: 750px;
+min-height: 520px;
+background: white;
+border-radius: 20px;
+display: flex;
+overflow: hidden;
+box-shadow: 0 20px 50px rgba(0, 52, 100, 0.25);
+position: relative;
+z-index: 1;
+}
+.welcome {
+width: 42%;
+background: linear-gradient(160deg, #087dc5, #48b9ed);
+color: white;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+padding: 35px;
+}
+.logo {
+font-size: 65px;
+margin-bottom: 15px;
+}
+.welcome h1 {
+font-size: 30px;
+margin-bottom: 15px;
+}
+.welcome p {
+line-height: 1.7;
+font-size: 15px;
+}
+.forms {
+width: 58%;
+padding: 40px 50px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+position: relative;
+}
+.forms > input[type="radio"] {
+position: absolute;
+opacity: 0;
+pointer-events: none;
+}
+.forms h2 {
+color: #087dc5;
+font-size: 29px;
+margin-bottom: 8px;
+}
+.subtitle {
+color: #888;
+margin-bottom: 25px;
+font-size: 14px;
+}
+.head-reg1,
+.head-reg2 {
+display: none;
+}
+#v-reg1:checked ~ .head-login,
+#v-reg2:checked ~ .head-login {
+display: none;
+}
+#v-reg1:checked ~ .head-reg1 {
+display: block;
+}
+#v-reg2:checked ~ .head-reg2 {
+display: block;
+}
+.tabs {
+display: flex;
+align-items: center;
+gap: 15px;
+border-bottom: 2px solid #e5f2fa;
+margin-bottom: 25px;
+}
+.tabs span {
+color: #0786d1;
+font-size: 20px;
+}
+.tab {
+display: inline-block;
+padding: 10px 14px;
+cursor: pointer;
+font-size: 16px;
+color: #999;
+font-weight: 600;
+border-radius: 15px 15px 0 0;
+border-bottom: 3px solid transparent;
+transition: all 0.4s ease;
+}
+.tab:hover {
+background-color: #48b9ed;
+color: #f8fcff;
+transform: translateY(-2px);
+box-shadow: 0 6px 12px rgba(72, 185, 237, 0.35);
+}
+#v-login:checked ~ .tabs .tab-login,
+#v-reg1:checked ~ .tabs .tab-register,
+#v-reg2:checked ~ .tabs .tab-register {
+color: #0786d1;
+border-bottom: 3px solid #0786d1;
+background-color: #eaf6fd;
+}
+#v-login:checked ~ .tabs .tab-login:hover,
+#v-reg1:checked ~ .tabs .tab-register:hover,
+#v-reg2:checked ~ .tabs .tab-register:hover {
+color: #f8fcff;
+background-color: #48b9ed;
+}
+.input-group {
+margin-bottom: 16px;
+}
+.input-group label {
+display: block;
+color: #444;
+margin-bottom: 7px;
+font-size: 13px;
+font-weight: 600;
+}
+.input-group input,
+.input-group select {
+width: 100%;
+padding: 13px;
+border: 1px solid #d5e6f1;
+border-radius: 9px;
+outline: none;
+font-size: 14px;
+background: #f8fcff;
+transition: 0.3s;
+}
+.input-group input:focus,
+.input-group select:focus {
+border-color: #0786d1;
+box-shadow: 0 0 5px #9ddcff;
+}
+.submit-btn {
+display: block;
+width: 100%;
+padding: 14px;
+border: none;
+border-radius: 9px;
+background: linear-gradient(90deg, #087dc5, #45b8ed);
+color: white;
+font-size: 16px;
+font-weight: bold;
+text-align: center;
+text-decoration: none;
+cursor: pointer;
+transition: 0.3s;
+margin-top: 8px;
+}
+.submit-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 7px 15px #a5d9f5;
+}
+.back-btn {
+display: block;
+width: 100%;
+padding: 14px;
+border: 1px solid #0786d1;
+border-radius: 9px;
+background: white;
+color: #0786d1;
+font-size: 16px;
+font-weight: bold;
+text-align: center;
+cursor: pointer;
+transition: 0.3s;
+margin-top: 8px;
+}
+.back-btn:hover {
+background-color: #0786d1;
+color: white;
+transform: translateY(-2px);
+}
+.btn-row {
+grid-column: 1 / -1;
+display: flex;
+gap: 10px;
+}
+.full {
+grid-column: 1 / -1;
+}
+.form {
+display: none;
+}
+.step1 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+column-gap: 10px;
+}
+.step2 {
+display: none;
+}
+#v-login:checked ~ .form-login,
+#v-reg1:checked ~ .form-reg,
+#v-reg2:checked ~ .form-reg {
+display: block;
+animation: slideIn 0.5s ease forwards;
+}
+#v-reg2:checked ~ .form-reg .step1 {
+display: none;
+}
+#v-reg2:checked ~ .form-reg .step2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+column-gap: 10px;
+}
+@keyframes slideIn {
+from {
+opacity: 0;
+transform: translateX(30px);
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+.footer {
+text-align: center;
+color: #999;
+font-size: 12px;
+margin-top: 20px;
+}
+.login-error {
+display: none;
+color: #c62828;
+font-size: 13px;
+margin-bottom: 8px;
+}
+.login-error.show {
+display: block;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="welcome">
+<div class="logo">🏥</div>
+<h1>Book Clinic</h1>
+<p>Welcome to Book Clinic. Your health is our priority. Register or login to access your personal healthcare portal.</p>
+</div>
+<div class="forms">
+<input type="radio" name="view" id="v-login" checked>
+<input type="radio" name="view" id="v-reg1">
+<input type="radio" name="view" id="v-reg2">
+<div class="head-login">
+<h2>Welcome Back!</h2>
+<p class="subtitle">Login to your clinic account</p>
+</div>
+<div class="head-reg1">
+<h2>Create Account</h2>
+<p class="subtitle">Step 1 of 2 - Account details</p>
+</div>
+<div class="head-reg2">
+<h2>Create Account</h2>
+<p class="subtitle">Step 2 of 2 - Personal details</p>
+</div>
+<div class="tabs">
+<label for="v-login" class="tab tab-login">Login</label>
+<span>|</span>
+<label for="v-reg1" class="tab tab-register">Register Patient</label>
+</div>
+<form class="form form-login" id="loginForm" action="./dashbord.html">
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" name="email" placeholder="Enter your email" required>
+</div>
+<div class="input-group">
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter your password" required>
+</div>
+<p class="login-error" id="loginError"></p>
+<button type="submit" class="submit-btn">Login</button>
+</form>
+<form class="form form-reg" action="./index.html">
+<div class="step1">
+<div class="input-group full">
+<label>Email Address</label>
+<input type="email" name="email" placeholder="Enter your email">
+</div>
+<div class="input-group">
+<label>Password</label>
+<input type="password" name="password" placeholder="Create password">
+</div>
+<div class="input-group">
+<label>Confirm Password</label>
+<input type="password" name="confirm" placeholder="Confirm password">
+</div>
+<label for="v-reg2" class="submit-btn full">Next</label>
+</div>
+<div class="step2">
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" name="fullname" placeholder="Enter your name">
+</div>
+<div class="input-group">
+<label>Phone Number</label>
+<input type="tel" name="phone" placeholder="Enter phone">
+</div>
+<div class="input-group">
+<label>Date of Birth</label>
+<input type="date" name="birth">
+</div>
+<div class="input-group">
+<label>Gender</label>
+<select name="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+</div>
+<div class="btn-row">
+<label for="v-reg1" class="back-btn">Back</label>
+<a href="./index.html" class="submit-btn">Create Account</a>
+</div>
+</div>
+</form>
+<a href=></a>
+<div class="footer">© 2026 Book Clinic | All Rights Reserved</div>
+</div>
+</div>
+<script>
+(function(){
+    // change these paths if your pages are inside folders
+    var PAGES = {
+        admin:  "./admin/admin-dashboard.html",
+        doctor:  "doctors/doctor-dashboard.html",
+        patient: "./dashbord.html"
+    };
+
+    var form  = document.getElementById("loginForm");
+    var error = document.getElementById("loginError");
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var email = form.elements["email"].value.trim().toLowerCase();
+
+ 
+        var role = null;
+        if (/admin(\.[a-z]+)?$/.test(email))    role = "admin";
+        else if (/doc(\.[a-z]+)?$/.test(email)) role = "doctor";
+        else if (/pat(\.[a-z]+)?$/.test(email)) role = "patient";
+
+        if (!role){
+            error.textContent = "Email must end with pat, doc or admin.";
+            error.className = "login-error show";
+            return;
+        }
+        error.className = "login-error";
+        window.location.href = PAGES[role];
+    });
+})();
+</script>
+</body>
+</html>

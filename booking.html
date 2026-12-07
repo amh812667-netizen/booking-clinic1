@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css1.css">
+    <title>Appointment Booking - Book Clinic</title>
+</head>
+
+<body>
+<header class="navbar">
+    <a class="logo" href="./dashbord.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+        <li><a href="./dashbord.html" title="Patient Dashboard"><i class="fa-solid fa-house"></i></a></li>
+        <li><a href="./Doctorlist-Specialty.html" title="Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+        <li><a class="active" href="./my-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+        <li><a href="./index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+</header>
+
+<div class="header">
+    <h2>book an appointment</h2>
+    <p>Choose a doctor and a date, then select an available time slot.</p>
+</div>
+
+<div class="content">
+<div class="booking-grid">
+
+    <div>
+        <form class="card" method="get" action="booking.html" style="margin-bottom:10px;">
+            <input type="hidden" name="reschedule" id="rescheduleField" value="">
+            <h3>1. choose doctor and date</h3>
+
+            <div class="field">
+                <label for="doctor">Doctor</label>
+                <select id="doctor" name="doctor" required>
+                    <option>Dr:Ahmed Magdy - Cardiology</option>
+                    <option>Dr:Sara Mohamed - Dermatology</option>
+                    <option>Dr:Mohamed Ahmed - Cardiology</option>
+                    <option>Dr:Ali Mostafa - Pediatrics</option>
+                    <option>Dr:Mona Adel - Orthopedics</option>
+                    <option>Dr:Ahmed Tamer - Orthopedics</option>
+                    <option>Dr:Omar Khaled - Pediatrics</option>
+                    <option>Dr:Esraa Ahmed - Cardiology</option>
+                    <option>Dr:Laila Samir - Dermatology</option>
+                    <option>Dr:Moaz Hafez - Pediatrics</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <button type="submit" class="confirm-btn check-btn">Show available slots</button>
+        </form>
+
+        <form class="card" id="slotForm">
+            <h3>2. select a time slot</h3>
+
+            <p class="slots-hint" id="slotsHint">Choose a doctor and a date first.</p>
+
+            <div class="slots" id="slots"></div>
+
+            <button type="submit" class="confirm-btn" id="confirmBtn" disabled>Confirm booking</button>
+
+            <div class="msg" id="msg"></div>
+        </form>
+    </div>
+
+    <div class="card summary">
+        <h3>booking info</h3>
+        <div class="line"><span>Working hours</span><b>9:00 AM - 4:00 PM</b></div>
+        <div class="line"><span>Slot length</span><b>30 minutes</b></div>
+        <div class="line"><span>Conflicts</span><b>Checked when you confirm</b></div>
+        <div class="line"><span>Need to change?</span><b><a href="my-appointments.html" style="color:var(--nav-color)">My appointments</a></b></div>
+    </div>
+
+</div>
+</div>
+
+
+<script>
+(function(){
+    var SLOTS = [];
+    for (var h = 9; h < 16; h++){
+        SLOTS.push(pad(h)+":00");
+        SLOTS.push(pad(h)+":30");
+    }
+    // appointments that already exist in my-appointments.html (static cards)
+    var STATIC = [
+        {id:"appt-1", doctor:"Dr:Ahmed Magdy",  date:"2026-12-10", time:"10:30"},
+        {id:"appt-2", doctor:"Dr:Sara Mohamed", date:"2026-12-15", time:"13:00"}
+    ];
+
+    function pad(n){ return (n < 10 ? "0" : "") + n; }
+    function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e){ return []; } }
+    function save(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+    function docName(t){ return (t || "").split(" - ")[0].trim(); }
+    function docSpec(t){ return (t || "").split(" - ")[1] || ""; }
+    function label(t){
+        var p = t.split(":"), h = +p[0];
+        return pad(h > 12 ? h - 12 : h) + ":" + p[1] + (h >= 12 ? " PM" : " AM");
+    }
+    function hash(str){
+        var x = 0;
+        for (var i = 0; i < str.length; i++) x = (x * 31 + str.charCodeAt(i)) % 1000003;
+        return x;
+    }
+
+    var params   = new URLSearchParams(location.search);
+    var rid      = params.get("reschedule") || "";
+    var selectEl = document.getElementById("doctor");
+    var dateEl   = document.getElementById("date");
+    var slotsEl  = document.getElementById("slots");
+    var hintEl   = document.getElementById("slotsHint");
+    var btn      = document.getElementById("confirmBtn");
+    var msg      = document.getElementById("msg");
+
+    document.getElementById("rescheduleField").value = rid;
+
+    // today as min date
+    var t = new Date();
+    var today = t.getFullYear() + "-" + pad(t.getMonth()+1) + "-" + pad(t.getDate());
+    dateEl.min = today;
+
+    // preselect doctor from the URL
+    var wanted = docName(params.get("doctor"));
+    if (wanted){
+        for (var i = 0; i < selectEl.options.length; i++){
+            if (docName(selectEl.options[i].text) === wanted){ selectEl.selectedIndex = i; break; }
+        }
+    }
+    if (params.get("date")) dateEl.value = params.get("date");
+
+    if (rid){
+        document.querySelector(".header h2").textContent = "reschedule appointment";
+        document.querySelector(".header p").textContent = "Pick a new date and time for your appointment.";
+    }
+
+    function showMsg(text, type){
+        msg.className = "msg show " + type;
+        msg.textContent = text;
+    }
+
+    function bookedFor(doctor, date){
+        var set = {};
+        // demo "already booked" slots (different for each doctor/date)
+        var h = hash(doctor + date);
+        SLOTS.forEach(function(s, i){ if ((h + i * 7) % 5 === 0) set[s] = true; });
+
+        var hidden    = load("rescheduledAppointments");
+        var cancelled = load("cancelledAppointments");
+        STATIC.forEach(function(a){
+            if (a.id !== rid && hidden.indexOf(a.id) === -1 && cancelled.indexOf(a.id) === -1 &&
+                a.doctor === doctor && a.date === date) set[a.time] = true;
+        });
+        load("appointments").forEach(function(a){
+            if (a.id !== rid && a.status === "upcoming" && a.doctor === doctor && a.date === date) set[a.time] = true;
+        });
+        return set;
+    }
+
+    function renderSlots(){
+        var doctor = docName(selectEl.value), date = dateEl.value;
+        slotsEl.innerHTML = "";
+        msg.className = "msg";
+        if (!date){
+            hintEl.textContent = "Choose a doctor and a date first.";
+            btn.disabled = true;
+            return;
+        }
+        var booked = bookedFor(doctor, date);
+        hintEl.textContent = "Available slots for " + doctor + " on " + date + ". Booked slots are disabled.";
+        SLOTS.forEach(function(s){
+            var div = document.createElement("div");
+            div.className = "slot-opt";
+            var id = "t" + s.replace(":", "");
+            var inp = document.createElement("input");
+            inp.type = "radio"; inp.name = "time"; inp.id = id; inp.value = s;
+            if (booked[s]) inp.disabled = true;
+            var lab = document.createElement("label");
+            lab.setAttribute("for", id);
+            lab.textContent = label(s);
+            div.appendChild(inp); div.appendChild(lab);
+            slotsEl.appendChild(div);
+        });
+        btn.disabled = false;
+    }
+
+    if (dateEl.value) renderSlots();
+
+    document.getElementById("slotForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        var checked = slotsEl.querySelector('input[name="time"]:checked');
+        if (!checked){ showMsg("Please select a time slot.", "error"); return; }
+
+        var doctor = docName(selectEl.value), date = dateEl.value, time = checked.value;
+        if (bookedFor(doctor, date)[time]){
+            showMsg("This slot was just booked. Please choose another one.", "error");
+            renderSlots();
+            return;
+        }
+
+        // remove the old appointment when rescheduling
+        if (rid){
+            if (rid.indexOf("appt-") === 0){
+                var hid = load("rescheduledAppointments");
+                if (hid.indexOf(rid) === -1) hid.push(rid);
+                save("rescheduledAppointments", hid);
+            } else {
+                save("appointments", load("appointments").filter(function(a){ return a.id !== rid; }));
+            }
+        }
+
+        var list = load("appointments");
+        list.push({
+            id: "a" + Date.now(),
+            doctor: doctor,
+            specialty: docSpec(selectEl.value),
+            date: date,
+            time: time,
+            status: "upcoming"
+        });
+        if (!save("appointments", list)){
+            showMsg("Could not save the appointment.", "error");
+            return;
+        }
+        showMsg("Booked! Redirecting to your appointments...", "success");
+        window.location.href = "my-appointments.html";
+    });
+})();
+</script>
+
+</body>
+</html>

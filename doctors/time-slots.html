@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Slots - Book Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="../admin/style.css">
+  <link rel="stylesheet" href="../admin/patients.css">
+  <link rel="stylesheet" href="../admin/appointments.css">
+  <link rel="stylesheet" href="./doctor.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="./doctor-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+      <li><a href="./doctor-dashboard.html" title="Doctor Dashboard"><i class="fa-solid fa-house"></i></a></li>
+      <li><a href="./daily-schedule.html" title="Daily Schedule"><i class="fa-solid fa-calendar-days"></i></a></li>
+      <li><a class="active" href="./time-slots.html" title="Time Slots"><i class="fa-solid fa-business-time"></i></a></li>
+      <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+  </header>
+
+  <div class="header">
+    <h2>Time Slots</h2>
+    <p>Add, edit or delete the time slots patients can book with <b id="doctorName"></b>.</p>
+    <label class="picker">
+      <span>Signed in as</span>
+      <select id="doctorPicker"></select>
+    </label>
+  </div>
+
+  <div class="content">
+    <div class="card">
+
+      <div class="search-area">
+        <input type="date" id="dateFilter" class="filter-select">
+        <select id="statusFilter" class="filter-select">
+          <option value="">All statuses</option>
+          <option value="available">Available</option>
+          <option value="booked">Booked</option>
+        </select>
+        <button id="addBtn" class="search-btn"><i class="fa-solid fa-plus"></i> Add Time Slot</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="patients-table slots-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Booked By</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="slotsBody"></tbody>
+        </table>
+      </div>
+
+      <p id="noResult" class="no-result" style="display:none;"></p>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button id="modalSave" class="search-btn">Save</button>
+        <button id="modalClose" class="action-btn btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./doctor-common.js"></script>
+  <script src="./time-slots.js"></script>
+</body>
+</html>

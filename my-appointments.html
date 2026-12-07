@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css1.css">
+    <title>My Appointments - Book Clinic</title>
+</head>
+
+<body>
+<header class="navbar">
+    <a class="logo" href="./dashbord.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+        <li><a href="./dashbord.html" title="Patient Dashboard"><i class="fa-solid fa-house"></i></a></li>
+        <li><a href="./Doctorlist-Specialty.html" title="Doctors"><i class="fa-solid fa-user-doctor"></i></a></li>
+        <li><a class="active" href="./my-appointments.html" title="Appointment"><i class="fa-solid fa-calendar-days"></i></a></li>
+        <li><a href="./index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+</header>
+
+<div class="header">
+    <h2>my appointments</h2>
+    <p>See your upcoming, completed and cancelled appointments.</p>
+</div>
+
+<input type="radio" name="filter" id="f-all" class="filter-radio" checked>
+<input type="radio" name="filter" id="f-upcoming" class="filter-radio">
+<input type="radio" name="filter" id="f-completed" class="filter-radio">
+<input type="radio" name="filter" id="f-cancelled" class="filter-radio">
+
+<div class="button">
+    <label for="f-all">All</label>
+    <label for="f-upcoming">Upcoming</label>
+    <label for="f-completed">Completed</label>
+    <label for="f-cancelled">Cancelled</label>
+</div>
+
+<div class="content">
+<div class="appt-grid" id="apptGrid">
+
+    <div class="card appt" data-status="upcoming" data-id="appt-1">
+        <div class="headic"><i class="fa-solid fa-circle-user"></i></div>
+        <p>dr:ahmed magdy</p>
+        <p class="specialty" style="margin-top:0">cardiology</p>
+        <div class="info"><i class="fa-solid fa-calendar-days"></i>10 Dec 2026</div>
+        <div class="info"><i class="fa-solid fa-clock"></i>10:30 AM</div>
+        <span class="badge upcoming">upcoming</span>
+        <div class="but" style="margin-top:12px;">
+            <a href="booking.html?doctor=Dr:Ahmed Magdy&reschedule=appt-1">reschedule</a>
+            <button type="button" class="cancel-btn">cancel</button>
+        </div>
+    </div>
+
+    <div class="card appt" data-status="upcoming" data-id="appt-2">
+        <div class="headic"><i class="fa-solid fa-circle-user"></i></div>
+        <p>dr:sara mohamed</p>
+        <p class="specialty" style="margin-top:0">dermatology</p>
+        <div class="info"><i class="fa-solid fa-calendar-days"></i>15 Dec 2026</div>
+        <div class="info"><i class="fa-solid fa-clock"></i>01:00 PM</div>
+        <span class="badge upcoming">upcoming</span>
+        <div class="but" style="margin-top:12px;">
+            <a href="booking.html?doctor=Dr:Sara Mohamed&reschedule=appt-2">reschedule</a>
+            <button type="button" class="cancel-btn">cancel</button>
+        </div>
+    </div>
+
+    <div class="card appt" data-status="completed">
+        <div class="headic"><i class="fa-solid fa-circle-user"></i></div>
+        <p>dr:ali mostafa</p>
+        <p class="specialty" style="margin-top:0">pediatrics</p>
+        <div class="info"><i class="fa-solid fa-calendar-days"></i>20 Nov 2026</div>
+        <div class="info"><i class="fa-solid fa-clock"></i>09:00 AM</div>
+        <span class="badge completed">completed</span>
+    </div>
+
+    <div class="card appt" data-status="completed">
+        <div class="headic"><i class="fa-solid fa-circle-user"></i></div>
+        <p>dr:mona adel</p>
+        <p class="specialty" style="margin-top:0">orthopedics</p>
+        <div class="info"><i class="fa-solid fa-calendar-days"></i>05 Nov 2026</div>
+        <div class="info"><i class="fa-solid fa-clock"></i>12:00 PM</div>
+        <span class="badge completed">completed</span>
+    </div>
+
+    <div class="card appt" data-status="cancelled">
+        <div class="headic"><i class="fa-solid fa-circle-user"></i></div>
+        <p>dr:laila samir</p>
+        <p class="specialty" style="margin-top:0">dermatology</p>
+        <div class="info"><i class="fa-solid fa-calendar-days"></i>28 Nov 2026</div>
+        <div class="info"><i class="fa-solid fa-clock"></i>11:30 AM</div>
+        <span class="badge cancelled">cancelled</span>
+    </div>
+
+</div>
+</div>
+
+
+<script>
+(function(){
+    var grid = document.getElementById("apptGrid");
+
+    function load(k){ try { return JSON.parse(localStorage.getItem(k)) || []; } catch(e){ return []; } }
+    function save(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+    function esc(t){
+        var d = document.createElement("div");
+        d.textContent = t == null ? "" : t;
+        return d.innerHTML;
+    }
+    var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    function fmtDate(d){
+        var p = d.split("-");
+        return p[2] + " " + MONTHS[+p[1]-1] + " " + p[0];
+    }
+    function fmtTime(t){
+        var p = t.split(":"), h = +p[0];
+        var hh = h > 12 ? h - 12 : h;
+        return (hh < 10 ? "0" : "") + hh + ":" + p[1] + (h >= 12 ? " PM" : " AM");
+    }
+
+    function markCancelled(card){
+        card.setAttribute("data-status", "cancelled");
+        var badge = card.querySelector(".badge");
+        badge.className = "badge cancelled";
+        badge.textContent = "cancelled";
+        var actions = card.querySelector(".but");
+        if (actions) actions.remove();
+    }
+
+    function buildCard(a){
+        var div = document.createElement("div");
+        div.className = "card appt";
+        div.setAttribute("data-status", a.status);
+        div.setAttribute("data-id", a.id);
+        var actions = a.status === "upcoming"
+            ? '<div class="but" style="margin-top:12px;">' +
+                '<a href="booking.html?doctor=' + encodeURIComponent(a.doctor) + '&reschedule=' + encodeURIComponent(a.id) + '">reschedule</a>' +
+                '<button type="button" class="cancel-btn">cancel</button>' +
+              '</div>'
+            : '';
+        div.innerHTML =
+            '<div class="headic"><i class="fa-solid fa-circle-user"></i></div>' +
+            '<p>' + esc(a.doctor) + '</p>' +
+            '<p class="specialty" style="margin-top:0">' + esc(a.specialty) + '</p>' +
+            '<div class="info"><i class="fa-solid fa-calendar-days"></i>' + fmtDate(a.date) + '</div>' +
+            '<div class="info"><i class="fa-solid fa-clock"></i>' + fmtTime(a.time) + '</div>' +
+            '<span class="badge ' + a.status + '">' + a.status + '</span>' + actions;
+        return div;
+    }
+
+    // static cards: hide rescheduled ones, mark cancelled ones
+    var hidden = load("rescheduledAppointments");
+    var cancelled = load("cancelledAppointments");
+    document.querySelectorAll(".appt[data-id]").forEach(function(card){
+        var id = card.getAttribute("data-id");
+        if (hidden.indexOf(id) !== -1) card.remove();
+        else if (cancelled.indexOf(id) !== -1) markCancelled(card);
+    });
+
+    // appointments booked from the booking page (newest dates first among upcoming)
+    var added = load("appointments").sort(function(x, y){
+        return (x.date + x.time).localeCompare(y.date + y.time);
+    });
+    var firstStatic = grid.firstElementChild;
+    added.forEach(function(a){
+        grid.insertBefore(buildCard(a), firstStatic);
+    });
+
+    // cancel (works for both kinds of cards)
+    grid.addEventListener("click", function(e){
+        var btn = e.target.closest(".cancel-btn");
+        if (!btn) return;
+        if (!confirm("Are you sure you want to cancel this appointment?")) return;
+        var card = btn.closest(".appt");
+        var id = card.getAttribute("data-id");
+        if (id.indexOf("appt-") === 0){
+            var list = load("cancelledAppointments");
+            list.push(id);
+            save("cancelledAppointments", list);
+        } else {
+            var all = load("appointments");
+            all.forEach(function(a){ if (a.id === id) a.status = "cancelled"; });
+            save("appointments", all);
+        }
+        markCancelled(card);
+    });
+})();
+</script>
+
+</body>
+</html>

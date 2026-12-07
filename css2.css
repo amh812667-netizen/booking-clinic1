@@ -1,0 +1,301 @@
+:root{
+--nav-color:#0D47A1;
+--iconButten-color:#64B5F6;
+--text-color:#1E293B;
+--background-but:#FFFFFF;
+}
+*{
+      font-family: 'Segoe UI', sans-serif;
+}
+body{
+    background-image:  url(./image&icons/WhatsApp\ Image\ 2026-12-04\ at\ 6.14.56\ PM.jpeg) ;
+  background-size:  cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+}
+
+
+.nav li i{
+    color: white;
+}
+.nav li{
+   list-style-type: none;
+ margin-left: 50px;
+ display: flex;
+  align-items:flex-end;
+
+ 
+}
+.nav{
+   display: flex;
+   flex-direction: row; 
+   justify-content: flex-end ;
+ width: 90%;
+   position:sticky;
+    top:16px;
+    z-index:1000;
+ 
+margin-right: 20px;
+    height: 50px;
+}
+.nav i{
+    font-size: 26px;
+}
+.nav i:hover{
+color: #64B5F6;
+}
+.header h2{
+    color:#0D47A1 ;
+    text-transform: capitalize;
+}
+.header p{
+    color: #1E293B;
+}
+.header{
+    top: 90px;
+    position: sticky;
+    height: 80px;
+    margin: 10px;
+    padding: 10px;
+}
+.button{
+    display: flex;
+    margin: 10px;
+    padding: 10px; 
+     flex-direction: row;
+}
+
+.button a{
+    border: 1px solid #0D47A1;
+    color: #0D47A1;
+    background-color:#FFFFFF ;
+    padding: 10px;
+    margin-left: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.button a:hover{
+  color: #FFFFFF;
+    background-color: #0D47A1;
+    transition: 0.7s;
+}
+.list li{
+    list-style-type: none;
+  border: 1px solid white;
+  
+  padding: 15px;
+  background-color: #FFFFFF;
+  border-radius: 15px;
+}
+.list ul{
+  display: grid;
+  grid-template-columns: repeat(5,auto);
+    grid-template-rows: repeat(2,auto);
+row-gap: 10px;
+column-gap: 10px;
+}
+
+.headic{
+    background-color: #64B5F6;
+}
+.list i{
+    
+    font-size: 40px;
+   color: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  padding: 10px
+}
+.list p {
+    text-transform: capitalize;
+   font-size: 17px;
+} 
+ .but { 
+      color: #64B5F6;
+     text-transform: capitalize;
+
+font-size: 18px;
+display: flex;
+flex-direction: row;
+}
+.but a{
+    border: 1px solid ;
+    padding: 9px;
+border-radius: 10px;
+margin-left: 10px;
+cursor: pointer;
+width: 100%;
+text-align: center;
+}
+
+.but a:hover{
+     color: #FFFFFF;
+    background-color: #0D47A1;
+    transition: 0.7s;
+}
+.specialty{
+    color: #64B5F6;
+}
+.but a{
+    text-decoration: none;
+}
+.but a:hover{
+color: #FFFFFF;
+}
+
+.button a.active{
+     color:#FFFFFF; 
+     background-color:#0D47A1; 
+    }
+
+.list li .but a{ 
+    color:#64B5F6;
+ }
+
+.list li .but a:hover{ 
+    color:#FFFFFF;
+ }
+
+.empty-msg{
+     margin:20px; 
+     color:#1E293B; }
+
+
+.card{
+  background:#FFFFFF; 
+  border-radius:15px; 
+  padding:25px;
+  max-width:700px;
+   margin:20px auto;
+    box-shadow:0 4px 14px rgba(13,71,161,.12);
+}
+
+.card .avatar{
+     background-color:#64B5F6;
+      border-radius:15px;
+       margin-bottom:15px; 
+    }
+
+.card .avatar i{ 
+    font-size:70px;
+     color:#FFFFFF; 
+     display:flex; 
+     justify-content:center; 
+     padding:15px; }
+
+.card h2{ color:#0D47A1; 
+    margin:0 0 5px;
+     text-transform:capitalize; }
+
+.card h3{ color:#0D47A1;
+     margin:20px 0 8px; }
+
+.card p, .card li, .card label{
+     color:#1E293B; 
+     line-height:1.6; }
+
+.card ul{ 
+    padding-left:20px;
+     margin:0; }
+
+.card .info{ 
+    display:flex; 
+    flex-wrap:wrap; 
+    gap:10px; 
+    margin:15px 0; 
+}
+
+.card .info div{
+     flex:1;
+     min-width:150px;
+      border:1px solid #64B5F6;
+       border-radius:10px; 
+       padding:10px; }
+
+.card .info b{
+     display:block; 
+     color:#0D47A1; 
+     font-size:14px;
+     }
+
+.actions{
+     display:flex;
+     gap:10px;
+      margin-top:25px;
+     }
+.actions a, .actions button{
+  border:1px solid #0D47A1;
+   color:#0D47A1; 
+   background:#FFFFFF;
+    padding:10px 20px;
+  border-radius:20px;
+   cursor:pointer; 
+   text-decoration:none;
+   
+   font-size:16px;
+}
+
+.actions .primary{ 
+    background:#0D47A1; 
+    color:#FFFFFF; }
+
+.actions a:hover, .actions button:hover{ 
+    background:#0D47A1;
+     color:#FFFFFF;
+      transition:.7s; }
+
+.card form label{
+     display:block;
+      margin-top:12px; 
+      font-weight:600; }
+
+.card form input, .card form select, .card form textarea{
+  width:100%;
+   box-sizing:border-box;
+    padding:10px; 
+    margin-top:5px;
+  border:1px solid #64B5F6;
+   border-radius:10px; 
+   font-size:16px;
+}
+
+.success{ background:#E3F2FD; 
+    border:1px solid #64B5F6; 
+    border-radius:10px;
+     padding:15px; 
+     color:#0D47A1; 
+     margin-top:15px; }
+
+
+
+
+.filter-radio{ position:absolute;
+     opacity:0;
+      pointer-events:none; 
+    }
+.button label{
+    border:1px solid #0D47A1;
+     color:#0D47A1; 
+     background-color:#FFFFFF;
+    padding:10px; 
+    margin-left:10px; 
+    border-radius:20px;
+     cursor:pointer;
+}
+.button label:hover{ color:#FFFFFF;
+     background-color:#0D47A1; 
+     transition:0.7s;
+     }
+#f-all:checked ~ .button label[for="f-all"],
+#f-cardiology:checked ~ .button label[for="f-cardiology"],
+#f-dermatology:checked ~ .button label[for="f-dermatology"],
+#f-pediatrics:checked ~ .button label[for="f-pediatrics"],
+#f-orthopedics:checked ~ .button label[for="f-orthopedics"]{
+    color:#FFFFFF; background-color:#0D47A1;
+}
+#f-cardiology:checked ~ .list li:not(.cardiology),
+#f-dermatology:checked ~ .list li:not(.dermatology),
+#f-pediatrics:checked ~ .list li:not(.pediatrics),
+#f-orthopedics:checked ~ .list li:not(.orthopedics){ display:none; }

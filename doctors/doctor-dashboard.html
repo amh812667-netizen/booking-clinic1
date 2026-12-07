@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard - Book Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./admin.css">
+  <link rel="stylesheet" href="./doctor.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="./doctor-dashboard.html"><i class="fa-solid fa-heart-pulse"></i> Book Clinic</a>
+    <ul class="nav">
+      <li><a class="active" href="./doctor-dashboard.html" title="Doctor Dashboard"><i class="fa-solid fa-house"></i></a></li>
+      <li><a href="./daily-schedule.html" title="Daily Schedule"><i class="fa-solid fa-calendar-days"></i></a></li>
+      <li><a href="./time-slots.html" title="Time Slots"><i class="fa-solid fa-business-time"></i></a></li>
+      <li><a href="../index.html" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a></li>
+    </ul>
+  </header>
+
+  <div class="header">
+    <h2>Doctor Dashboard</h2>
+    <p>Welcome back, <b id="doctorName"></b>. Here is a quick look at today and tomorrow.</p>
+    <label class="picker">
+      <span>Signed in as</span>
+      <select id="doctorPicker"></select>
+    </label>
+  </div>
+
+  <div class="content">
+
+    <div class="stats">
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-calendar-day"></i></div>
+        <strong id="statToday">0</strong>
+        <span>today</span>
+      </div>
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-calendar-plus"></i></div>
+        <strong id="statTomorrow">0</strong>
+        <span>tomorrow</span>
+      </div>
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-calendar-check"></i></div>
+        <strong id="statUpcoming">0</strong>
+        <span>upcoming</span>
+      </div>
+      <div class="card stat">
+        <div class="headic"><i class="fa-solid fa-business-time"></i></div>
+        <strong id="statOpenSlots">0</strong>
+        <span>open slots</span>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <h3 id="todayTitle">today</h3>
+        <div class="list" id="todayList"></div>
+        <div class="but">
+          <a href="./daily-schedule.html">view all</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 id="tomorrowTitle">tomorrow</h3>
+        <div class="list" id="tomorrowList"></div>
+        <div class="but">
+          <a id="tomorrowLink" href="./daily-schedule.html">view all</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./clinic-data.js"></script>
+  <script src="./doctor-common.js"></script>
+  <script src="./doctor-dashboard.js"></script>
+</body>
+</html>

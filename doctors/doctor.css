@@ -1,0 +1,76 @@
+.picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.picker span {
+  font-weight: bold;
+  color: var(--nav-color);
+}
+
+.picker select {
+  padding: 8px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text-color);
+  background: #FFFFFF;
+  border: 1px solid var(--nav-color);
+  border-radius: 10px;
+  outline: none;
+}
+
+.picker select:focus {
+  box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.5);
+}
+
+.day-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.day-bar .action-btn {
+  margin: 0;
+  padding: 9px 16px;
+}
+
+.day-bar .search-btn {
+  padding: 8px 20px;
+  font-size: 16px;
+}
+
+.day-title {
+  margin: 0 0 0 auto;
+  font-weight: bold;
+  color: var(--nav-color);
+}
+
+.schedule-table {
+  min-width: 480px;
+}
+
+.slots-table {
+  min-width: 760px;
+}
+
+@media (max-width: 600px) {
+  .day-title {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.badge.available {
+  color: #2E7D32;
+  border-color: #2E7D32;
+}
+
+.badge.booked {
+  color: var(--nav-color);
+  border-color: var(--nav-color);
+}
